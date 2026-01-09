@@ -1,0 +1,56 @@
+/* Custom styles for MeshShaderBS documentation */
+
+/* Mermaid diagram styling */
+.mermaid {
+    text-align: center;
+    margin: 1rem 0;
+}
+
+/* Code block improvements */
+.highlight code {
+    font-size: 0.85rem;
+}
+
+/* Table improvements */
+.md-typeset table:not([class]) {
+    font-size: 0.8rem;
+}
+
+.md-typeset table:not([class]) th {
+    background-color: var(--md-primary-fg-color);
+    color: var(--md-primary-bg-color);
+}
+
+/* Card grid for home page */
+.grid.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.grid.cards > * {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: var(--md-code-bg-color);
+}
+
+/* Admonition customization */
+.md-typeset .admonition.info {
+    border-color: var(--md-accent-fg-color);
+}
+
+/* Footer styling */
+.md-footer-meta {
+    background: var(--md-primary-fg-color);
+}
+
+/* Navigation improvements */
+.md-nav__link {
+    font-size: 0.85rem;
+}
+
+/* Header title */
+.md-header__title {
+    font-weight: 600;
+}
