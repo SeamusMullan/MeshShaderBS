@@ -1,0 +1,3472 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Modern C++23 Mesh Shader Boilerplate using SDL3 and Vulkan">
+      
+      
+        <meta name="author" content="Seamus Mullan">
+      
+      
+      
+        <link rel="prev" href="../../PLANNING/">
+      
+      
+        <link rel="next" href="../../UML/ARCHITECTURE/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Development Roadmap - MeshShaderBS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#meshshaderbs-development-roadmap" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="MeshShaderBS" class="md-header__button md-logo" aria-label="MeshShaderBS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MeshShaderBS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Development Roadmap
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/seamusmullan/MeshShaderBS" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    seamusmullan/MeshShaderBS
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="MeshShaderBS" class="md-nav__button md-logo" aria-label="MeshShaderBS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MeshShaderBS
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/seamusmullan/MeshShaderBS" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    seamusmullan/MeshShaderBS
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Planning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../PLANNING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development Roadmap
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#roadmap-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roadmap Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Roadmap Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-1-foundation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: Foundation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 1: Foundation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-01-project-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.1: Project Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.1: Project Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deliverables-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deliverables Checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-02-window-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.2: Window System
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.2: Window System">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tasks_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deliverables-checklist_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deliverables Checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-2-vulkan-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: Vulkan Basics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 2: Vulkan Basics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-03-vulkan-initialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.3: Vulkan Initialization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.3: Vulkan Initialization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tasks_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#device-selection-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Device Selection Criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-04-first-triangle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.4: First Triangle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.4: First Triangle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#swapchain-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Swapchain Setup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline Setup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tasks_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deliverables-checklist_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deliverables Checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-3-mesh-shaders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3: Mesh Shaders
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 3: Mesh Shaders">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-05-mesh-shader-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.5: Mesh Shader Pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.5: Mesh Shader Pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tasks_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mesh-shader-properties-to-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mesh Shader Properties to Query
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-06-meshlet-rendering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.6: Meshlet Rendering
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.6: Meshlet Rendering">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#meshlet-generation-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meshlet Generation Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tasks_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deliverables-checklist_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deliverables Checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-4-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4: Features
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 4: Features">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-07-core-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.7: Core Features
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.7: Core Features">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tasks_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-08-advanced-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.8: Advanced Features
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.8: Advanced Features">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tasks_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-5-polish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5: Polish
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 5: Polish">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-09-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.9: Optimization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.9: Optimization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tasks_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-10-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 1.0: Release
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 1.0: Release">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tasks_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#task-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task Tracking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Task Tracking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#task-status-legend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task Status Legend
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-summary-by-phase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task Summary by Phase
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dependencies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#external-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        External Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependency-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependency Versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hardware-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hardware Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix: Quick Reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix: Quick Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-files-to-create" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Files to Create
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UML/ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../UML/COMPONENTS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Component Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Technical Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TECHNICAL_SPEC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#roadmap-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roadmap Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Roadmap Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase Summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-1-foundation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: Foundation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 1: Foundation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-01-project-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.1: Project Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.1: Project Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deliverables-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deliverables Checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-02-window-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.2: Window System
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.2: Window System">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tasks_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deliverables-checklist_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deliverables Checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-2-vulkan-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: Vulkan Basics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 2: Vulkan Basics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-03-vulkan-initialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.3: Vulkan Initialization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.3: Vulkan Initialization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tasks_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#device-selection-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Device Selection Criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-04-first-triangle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.4: First Triangle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.4: First Triangle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#swapchain-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Swapchain Setup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline Setup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tasks_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deliverables-checklist_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deliverables Checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-3-mesh-shaders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3: Mesh Shaders
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 3: Mesh Shaders">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-05-mesh-shader-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.5: Mesh Shader Pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.5: Mesh Shader Pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tasks_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mesh-shader-properties-to-query" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mesh Shader Properties to Query
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-06-meshlet-rendering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.6: Meshlet Rendering
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.6: Meshlet Rendering">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#meshlet-generation-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meshlet Generation Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tasks_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deliverables-checklist_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deliverables Checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-4-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4: Features
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 4: Features">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-07-core-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.7: Core Features
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.7: Core Features">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tasks_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-08-advanced-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.8: Advanced Features
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.8: Advanced Features">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tasks_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-5-polish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5: Polish
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 5: Polish">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-09-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 0.9: Optimization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 0.9: Optimization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tasks_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-10-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone 1.0: Release
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Milestone 1.0: Release">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tasks_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#task-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task Tracking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Task Tracking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#task-status-legend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task Status Legend
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-summary-by-phase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task Summary by Phase
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dependencies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#external-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        External Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependency-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependency Versions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hardware-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hardware Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix: Quick Reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendix: Quick Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-files-to-create" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Files to Create
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="meshshaderbs-development-roadmap">MeshShaderBS - Development Roadmap<a class="headerlink" href="#meshshaderbs-development-roadmap" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Version:</strong> 0.1.0
+<strong>Last Updated:</strong> 2026-01-09</p>
+</blockquote>
+<p>This document outlines the detailed development roadmap, milestones, and task breakdown for the MeshShaderBS project.</p>
+<hr />
+<h2 id="roadmap-overview">Roadmap Overview<a class="headerlink" href="#roadmap-overview" title="Permanent link">&para;</a></h2>
+<h3 id="phase-summary">Phase Summary<a class="headerlink" href="#phase-summary" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Focus Area</th>
+<th>Effort %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase 1</td>
+<td>Foundation</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>Phase 2</td>
+<td>Vulkan Basics</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>Phase 3</td>
+<td>Mesh Shaders</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>Phase 4</td>
+<td>Features</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Phase 5</td>
+<td>Polish</td>
+<td>10%</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-1-foundation">Phase 1: Foundation<a class="headerlink" href="#phase-1-foundation" title="Permanent link">&para;</a></h2>
+<h3 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h3>
+<p>Establish the project infrastructure, build system, and basic window management.</p>
+<h3 id="milestone-01-project-setup">Milestone 0.1: Project Setup<a class="headerlink" href="#milestone-01-project-setup" title="Permanent link">&para;</a></h3>
+<p><strong>Flow:</strong> Create Repository → CMake Setup → SDL3 Submodule → Build System Works</p>
+<h4 id="tasks">Tasks<a class="headerlink" href="#tasks" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Status</th>
+<th>Priority</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1-001</td>
+<td>Initialize git repository</td>
+<td>Done</td>
+<td>High</td>
+<td>Already complete</td>
+</tr>
+<tr>
+<td>P1-002</td>
+<td>Create directory structure</td>
+<td>Done</td>
+<td>High</td>
+<td>src/, docs/, submodules/</td>
+</tr>
+<tr>
+<td>P1-003</td>
+<td>Set up root CMakeLists.txt</td>
+<td>Done</td>
+<td>High</td>
+<td>C++23, export compile commands</td>
+</tr>
+<tr>
+<td>P1-004</td>
+<td>Add SDL3 as git submodule</td>
+<td>Done</td>
+<td>High</td>
+<td>release-3.4.0 branch</td>
+</tr>
+<tr>
+<td>P1-005</td>
+<td>Configure submodules CMakeLists.txt</td>
+<td>Done</td>
+<td>Medium</td>
+<td>Build SDL3 as dependency</td>
+</tr>
+<tr>
+<td>P1-006</td>
+<td>Configure src CMakeLists.txt</td>
+<td>Done</td>
+<td>Medium</td>
+<td>Link SDL3::SDL3</td>
+</tr>
+<tr>
+<td>P1-007</td>
+<td>Verify build on all platforms</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>Windows, macOS, Linux</td>
+</tr>
+<tr>
+<td>P1-008</td>
+<td>Set up .gitignore</td>
+<td>Done</td>
+<td>Low</td>
+<td>Ignore build/ directory</td>
+</tr>
+</tbody>
+</table>
+<h4 id="deliverables-checklist">Deliverables Checklist<a class="headerlink" href="#deliverables-checklist" title="Permanent link">&para;</a></h4>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Repository initialized</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> CMake builds successfully</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> SDL3 linked properly</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> CI/CD pipeline configured</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Build tested on all target platforms</li>
+</ul>
+<hr />
+<h3 id="milestone-02-window-system">Milestone 0.2: Window System<a class="headerlink" href="#milestone-02-window-system" title="Permanent link">&para;</a></h3>
+<p><strong>Flow:</strong> WindowConfig → Window Class → SDL3 Init → Window Creation → Event Loop → Clean Shutdown</p>
+<h4 id="tasks_1">Tasks<a class="headerlink" href="#tasks_1" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Status</th>
+<th>Priority</th>
+<th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1-009</td>
+<td>Create WindowConfig struct</td>
+<td>Todo</td>
+<td>High</td>
+<td>-</td>
+</tr>
+<tr>
+<td>P1-010</td>
+<td>Implement Window constructor</td>
+<td>Todo</td>
+<td>High</td>
+<td>P1-009</td>
+</tr>
+<tr>
+<td>P1-011</td>
+<td>Initialize SDL3 subsystems</td>
+<td>Todo</td>
+<td>High</td>
+<td>P1-010</td>
+</tr>
+<tr>
+<td>P1-012</td>
+<td>Create SDL3 window</td>
+<td>Todo</td>
+<td>High</td>
+<td>P1-011</td>
+</tr>
+<tr>
+<td>P1-013</td>
+<td>Implement event polling</td>
+<td>Todo</td>
+<td>High</td>
+<td>P1-012</td>
+</tr>
+<tr>
+<td>P1-014</td>
+<td>Handle window close event</td>
+<td>Todo</td>
+<td>High</td>
+<td>P1-013</td>
+</tr>
+<tr>
+<td>P1-015</td>
+<td>Handle window resize event</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P1-013</td>
+</tr>
+<tr>
+<td>P1-016</td>
+<td>Implement fullscreen toggle</td>
+<td>Todo</td>
+<td>Low</td>
+<td>P1-012</td>
+</tr>
+<tr>
+<td>P1-017</td>
+<td>Clean SDL3 shutdown</td>
+<td>Todo</td>
+<td>High</td>
+<td>P1-012</td>
+</tr>
+<tr>
+<td>P1-018</td>
+<td>Add basic logging</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h4 id="deliverables-checklist_1">Deliverables Checklist<a class="headerlink" href="#deliverables-checklist_1" title="Permanent link">&para;</a></h4>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Window opens with specified dimensions</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Window title displays correctly</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Window can be closed via X button</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> ESC key closes application</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Window resize events handled</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> No memory leaks on shutdown</li>
+</ul>
+<hr />
+<h2 id="phase-2-vulkan-basics">Phase 2: Vulkan Basics<a class="headerlink" href="#phase-2-vulkan-basics" title="Permanent link">&para;</a></h2>
+<h3 id="overview_1">Overview<a class="headerlink" href="#overview_1" title="Permanent link">&para;</a></h3>
+<p>Initialize Vulkan, set up rendering infrastructure, and render a basic triangle using the traditional pipeline.</p>
+<h3 id="milestone-03-vulkan-initialization">Milestone 0.3: Vulkan Initialization<a class="headerlink" href="#milestone-03-vulkan-initialization" title="Permanent link">&para;</a></h3>
+<p><strong>Flow:</strong> Create VkInstance → Setup Debug Messenger → Create Surface → Select Physical Device → Check Mesh Shader Support → Create Logical Device → Get Queue Handles → Vulkan Ready</p>
+<div class="admonition warning">
+<p class="admonition-title">Critical Check</p>
+<p>Physical device selection <strong>must</strong> verify <code>VK_EXT_mesh_shader</code> support. The application cannot run without mesh shader capability.</p>
+</div>
+<h4 id="tasks_2">Tasks<a class="headerlink" href="#tasks_2" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Status</th>
+<th>Priority</th>
+<th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P2-001</td>
+<td>Create VulkanContext class</td>
+<td>Todo</td>
+<td>High</td>
+<td>P1-017</td>
+</tr>
+<tr>
+<td>P2-002</td>
+<td>Enumerate instance extensions</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-001</td>
+</tr>
+<tr>
+<td>P2-003</td>
+<td>Create VkInstance</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-002</td>
+</tr>
+<tr>
+<td>P2-004</td>
+<td>Setup validation layers (debug)</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P2-003</td>
+</tr>
+<tr>
+<td>P2-005</td>
+<td>Create debug messenger</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P2-004</td>
+</tr>
+<tr>
+<td>P2-006</td>
+<td>Create Vulkan surface via SDL3</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-003, P1-012</td>
+</tr>
+<tr>
+<td>P2-007</td>
+<td>Enumerate physical devices</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-006</td>
+</tr>
+<tr>
+<td>P2-008</td>
+<td>Check mesh shader extension</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-007</td>
+</tr>
+<tr>
+<td>P2-009</td>
+<td>Rate and select physical device</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-008</td>
+</tr>
+<tr>
+<td>P2-010</td>
+<td>Find queue families</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-009</td>
+</tr>
+<tr>
+<td>P2-011</td>
+<td>Create logical device</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-010</td>
+</tr>
+<tr>
+<td>P2-012</td>
+<td>Get graphics queue handle</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-011</td>
+</tr>
+<tr>
+<td>P2-013</td>
+<td>Get present queue handle</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-011</td>
+</tr>
+</tbody>
+</table>
+<h4 id="device-selection-criteria">Device Selection Criteria<a class="headerlink" href="#device-selection-criteria" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Points</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discrete GPU</td>
+<td>+1000</td>
+<td>No</td>
+</tr>
+<tr>
+<td>VK_EXT_mesh_shader</td>
+<td>+500</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>Graphics Queue</td>
+<td>-</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>Present Queue</td>
+<td>-</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>VRAM Size</td>
+<td>+1 per GB</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="milestone-04-first-triangle">Milestone 0.4: First Triangle<a class="headerlink" href="#milestone-04-first-triangle" title="Permanent link">&para;</a></h3>
+<p><strong>Flow:</strong> Swapchain Setup → Render Pass → Pipeline → Rendering</p>
+<h4 id="swapchain-setup">Swapchain Setup<a class="headerlink" href="#swapchain-setup" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Query Surface Capabilities</li>
+<li>Choose Format/Present Mode</li>
+<li>Create Swapchain</li>
+<li>Get Swapchain Images</li>
+<li>Create Image Views</li>
+</ol>
+<h4 id="pipeline-setup">Pipeline Setup<a class="headerlink" href="#pipeline-setup" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Compile Shaders</li>
+<li>Create Pipeline Layout</li>
+<li>Configure Pipeline State</li>
+<li>Create Graphics Pipeline</li>
+</ol>
+<h4 id="tasks_3">Tasks<a class="headerlink" href="#tasks_3" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Status</th>
+<th>Priority</th>
+<th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P2-014</td>
+<td>Create Swapchain class</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-013</td>
+</tr>
+<tr>
+<td>P2-015</td>
+<td>Query surface capabilities</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-014</td>
+</tr>
+<tr>
+<td>P2-016</td>
+<td>Choose surface format</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-015</td>
+</tr>
+<tr>
+<td>P2-017</td>
+<td>Choose present mode</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-015</td>
+</tr>
+<tr>
+<td>P2-018</td>
+<td>Create swapchain</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-016, P2-017</td>
+</tr>
+<tr>
+<td>P2-019</td>
+<td>Create swapchain image views</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-018</td>
+</tr>
+<tr>
+<td>P2-020</td>
+<td>Create render pass</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-019</td>
+</tr>
+<tr>
+<td>P2-021</td>
+<td>Create framebuffers</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-020</td>
+</tr>
+<tr>
+<td>P2-022</td>
+<td>Create ShaderManager</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-011</td>
+</tr>
+<tr>
+<td>P2-023</td>
+<td>Compile vertex shader</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-022</td>
+</tr>
+<tr>
+<td>P2-024</td>
+<td>Compile fragment shader</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-022</td>
+</tr>
+<tr>
+<td>P2-025</td>
+<td>Create pipeline layout</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-011</td>
+</tr>
+<tr>
+<td>P2-026</td>
+<td>Create graphics pipeline</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-023, P2-024, P2-025</td>
+</tr>
+<tr>
+<td>P2-027</td>
+<td>Create command pool</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-011</td>
+</tr>
+<tr>
+<td>P2-028</td>
+<td>Allocate command buffers</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-027</td>
+</tr>
+<tr>
+<td>P2-029</td>
+<td>Create semaphores</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-011</td>
+</tr>
+<tr>
+<td>P2-030</td>
+<td>Create fences</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-011</td>
+</tr>
+<tr>
+<td>P2-031</td>
+<td>Implement render loop</td>
+<td>Todo</td>
+<td>High</td>
+<td>All above</td>
+</tr>
+<tr>
+<td>P2-032</td>
+<td>Handle swapchain recreation</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P2-031</td>
+</tr>
+</tbody>
+</table>
+<h4 id="deliverables-checklist_2">Deliverables Checklist<a class="headerlink" href="#deliverables-checklist_2" title="Permanent link">&para;</a></h4>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Swapchain created and presenting</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Render pass configured correctly</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vertex and fragment shaders compile</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Graphics pipeline created</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Triangle renders on screen</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Window resize handled properly</li>
+</ul>
+<hr />
+<h2 id="phase-3-mesh-shaders">Phase 3: Mesh Shaders<a class="headerlink" href="#phase-3-mesh-shaders" title="Permanent link">&para;</a></h2>
+<h3 id="overview_2">Overview<a class="headerlink" href="#overview_2" title="Permanent link">&para;</a></h3>
+<p>Implement the mesh shader pipeline and meshlet-based rendering.</p>
+<h3 id="milestone-05-mesh-shader-pipeline">Milestone 0.5: Mesh Shader Pipeline<a class="headerlink" href="#milestone-05-mesh-shader-pipeline" title="Permanent link">&para;</a></h3>
+<h4 id="tasks_4">Tasks<a class="headerlink" href="#tasks_4" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Status</th>
+<th>Priority</th>
+<th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P3-001</td>
+<td>Enable mesh shader extension</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-011</td>
+</tr>
+<tr>
+<td>P3-002</td>
+<td>Query mesh shader properties</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-001</td>
+</tr>
+<tr>
+<td>P3-003</td>
+<td>Write basic task shader</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-002</td>
+</tr>
+<tr>
+<td>P3-004</td>
+<td>Write basic mesh shader</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-002</td>
+</tr>
+<tr>
+<td>P3-005</td>
+<td>Set up GLSL compilation for mesh shaders</td>
+<td>Todo</td>
+<td>High</td>
+<td>P2-022</td>
+</tr>
+<tr>
+<td>P3-006</td>
+<td>Create mesh shader pipeline layout</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-005</td>
+</tr>
+<tr>
+<td>P3-007</td>
+<td>Create mesh shader pipeline</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-003, P3-004, P3-006</td>
+</tr>
+<tr>
+<td>P3-008</td>
+<td>Test with hardcoded triangle</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-007</td>
+</tr>
+</tbody>
+</table>
+<h4 id="mesh-shader-properties-to-query">Mesh Shader Properties to Query<a class="headerlink" href="#mesh-shader-properties-to-query" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>maxMeshOutputVertices</code></td>
+<td>Maximum vertices per meshlet (typically 64)</td>
+</tr>
+<tr>
+<td><code>maxMeshOutputPrimitives</code></td>
+<td>Maximum triangles per meshlet (typically 126)</td>
+</tr>
+<tr>
+<td><code>maxTaskWorkGroupInvocations</code></td>
+<td>Thread count for task shader</td>
+</tr>
+<tr>
+<td><code>maxMeshWorkGroupInvocations</code></td>
+<td>Thread count for mesh shader</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="milestone-06-meshlet-rendering">Milestone 0.6: Meshlet Rendering<a class="headerlink" href="#milestone-06-meshlet-rendering" title="Permanent link">&para;</a></h3>
+<h4 id="meshlet-generation-flow">Meshlet Generation Flow<a class="headerlink" href="#meshlet-generation-flow" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Load Mesh Data</li>
+<li>Generate Meshlets (max 64 verts, 126 tris each)</li>
+<li>Calculate Bounding Spheres</li>
+<li>Create GPU Buffers</li>
+<li>Upload to Device Memory</li>
+</ol>
+<h4 id="tasks_5">Tasks<a class="headerlink" href="#tasks_5" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Status</th>
+<th>Priority</th>
+<th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P3-009</td>
+<td>Define Meshlet struct</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-008</td>
+</tr>
+<tr>
+<td>P3-010</td>
+<td>Define Vertex struct</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-009</td>
+</tr>
+<tr>
+<td>P3-011</td>
+<td>Implement meshlet generation</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-009, P3-010</td>
+</tr>
+<tr>
+<td>P3-012</td>
+<td>Calculate meshlet bounding spheres</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P3-011</td>
+</tr>
+<tr>
+<td>P3-013</td>
+<td>Create vertex buffer</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-010</td>
+</tr>
+<tr>
+<td>P3-014</td>
+<td>Create meshlet buffer</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-011</td>
+</tr>
+<tr>
+<td>P3-015</td>
+<td>Create meshlet vertex index buffer</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-011</td>
+</tr>
+<tr>
+<td>P3-016</td>
+<td>Create meshlet primitive index buffer</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-011</td>
+</tr>
+<tr>
+<td>P3-017</td>
+<td>Implement GPU buffer upload</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-013 - P3-016</td>
+</tr>
+<tr>
+<td>P3-018</td>
+<td>Create descriptor set layout</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-017</td>
+</tr>
+<tr>
+<td>P3-019</td>
+<td>Create descriptor pool</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-018</td>
+</tr>
+<tr>
+<td>P3-020</td>
+<td>Allocate and write descriptors</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-019</td>
+</tr>
+<tr>
+<td>P3-021</td>
+<td>Update mesh shader to read buffers</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-020</td>
+</tr>
+<tr>
+<td>P3-022</td>
+<td>Implement draw call</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-021</td>
+</tr>
+<tr>
+<td>P3-023</td>
+<td>Test with simple mesh</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-022</td>
+</tr>
+</tbody>
+</table>
+<h4 id="deliverables-checklist_3">Deliverables Checklist<a class="headerlink" href="#deliverables-checklist_3" title="Permanent link">&para;</a></h4>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Meshlet structure defined</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Meshlet generation working</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> All buffers created and uploaded</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Descriptors bound correctly</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Simple mesh renders with meshlets</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Performance comparable to traditional</li>
+</ul>
+<hr />
+<h2 id="phase-4-features">Phase 4: Features<a class="headerlink" href="#phase-4-features" title="Permanent link">&para;</a></h2>
+<h3 id="overview_3">Overview<a class="headerlink" href="#overview_3" title="Permanent link">&para;</a></h3>
+<p>Add essential graphics features to make the application interactive and useful.</p>
+<h3 id="milestone-07-core-features">Milestone 0.7: Core Features<a class="headerlink" href="#milestone-07-core-features" title="Permanent link">&para;</a></h3>
+<h4 id="tasks_6">Tasks<a class="headerlink" href="#tasks_6" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Status</th>
+<th>Priority</th>
+<th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P4-001</td>
+<td>Create Mesh class</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-023</td>
+</tr>
+<tr>
+<td>P4-002</td>
+<td>Implement OBJ parser</td>
+<td>Todo</td>
+<td>High</td>
+<td>P4-001</td>
+</tr>
+<tr>
+<td>P4-003</td>
+<td>Implement glTF loader</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P4-001</td>
+</tr>
+<tr>
+<td>P4-004</td>
+<td>Create Camera class</td>
+<td>Todo</td>
+<td>High</td>
+<td>P3-023</td>
+</tr>
+<tr>
+<td>P4-005</td>
+<td>Implement FPS camera mode</td>
+<td>Todo</td>
+<td>High</td>
+<td>P4-004</td>
+</tr>
+<tr>
+<td>P4-006</td>
+<td>Implement orbit camera mode</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P4-004</td>
+</tr>
+<tr>
+<td>P4-007</td>
+<td>Create uniform buffer for camera</td>
+<td>Todo</td>
+<td>High</td>
+<td>P4-004</td>
+</tr>
+<tr>
+<td>P4-008</td>
+<td>Handle keyboard input</td>
+<td>Todo</td>
+<td>High</td>
+<td>P1-013</td>
+</tr>
+<tr>
+<td>P4-009</td>
+<td>Handle mouse input</td>
+<td>Todo</td>
+<td>High</td>
+<td>P1-013</td>
+</tr>
+<tr>
+<td>P4-010</td>
+<td>Create Material struct</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P3-023</td>
+</tr>
+<tr>
+<td>P4-011</td>
+<td>Implement texture loading</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P4-010</td>
+</tr>
+<tr>
+<td>P4-012</td>
+<td>Bind textures in shaders</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P4-011</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="milestone-08-advanced-features">Milestone 0.8: Advanced Features<a class="headerlink" href="#milestone-08-advanced-features" title="Permanent link">&para;</a></h3>
+<h4 id="tasks_7">Tasks<a class="headerlink" href="#tasks_7" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Status</th>
+<th>Priority</th>
+<th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P4-013</td>
+<td>Extract frustum planes from camera</td>
+<td>Todo</td>
+<td>High</td>
+<td>P4-007</td>
+</tr>
+<tr>
+<td>P4-014</td>
+<td>Pass frustum to task shader</td>
+<td>Todo</td>
+<td>High</td>
+<td>P4-013</td>
+</tr>
+<tr>
+<td>P4-015</td>
+<td>Implement frustum culling in task shader</td>
+<td>Todo</td>
+<td>High</td>
+<td>P4-014</td>
+</tr>
+<tr>
+<td>P4-016</td>
+<td>Implement cone culling in task shader</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P4-015</td>
+</tr>
+<tr>
+<td>P4-017</td>
+<td>Add GPU culling statistics</td>
+<td>Todo</td>
+<td>Low</td>
+<td>P4-015</td>
+</tr>
+<tr>
+<td>P4-018</td>
+<td>Research HZB occlusion culling</td>
+<td>Todo</td>
+<td>Low</td>
+<td>P4-015</td>
+</tr>
+<tr>
+<td>P4-019</td>
+<td>Implement LOD meshlet groups</td>
+<td>Todo</td>
+<td>Low</td>
+<td>P3-023</td>
+</tr>
+<tr>
+<td>P4-020</td>
+<td>Implement LOD selection</td>
+<td>Todo</td>
+<td>Low</td>
+<td>P4-019</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-5-polish">Phase 5: Polish<a class="headerlink" href="#phase-5-polish" title="Permanent link">&para;</a></h2>
+<h3 id="overview_4">Overview<a class="headerlink" href="#overview_4" title="Permanent link">&para;</a></h3>
+<p>Optimize performance, complete documentation, and prepare for release.</p>
+<h3 id="milestone-09-optimization">Milestone 0.9: Optimization<a class="headerlink" href="#milestone-09-optimization" title="Permanent link">&para;</a></h3>
+<h4 id="tasks_8">Tasks<a class="headerlink" href="#tasks_8" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Status</th>
+<th>Priority</th>
+<th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P5-001</td>
+<td>Add GPU timestamp queries</td>
+<td>Todo</td>
+<td>High</td>
+<td>P4-020</td>
+</tr>
+<tr>
+<td>P5-002</td>
+<td>Create performance overlay</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P5-001</td>
+</tr>
+<tr>
+<td>P5-003</td>
+<td>Profile and identify bottlenecks</td>
+<td>Todo</td>
+<td>High</td>
+<td>P5-002</td>
+</tr>
+<tr>
+<td>P5-004</td>
+<td>Optimize memory allocations</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P5-003</td>
+</tr>
+<tr>
+<td>P5-005</td>
+<td>Optimize shader occupancy</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P5-003</td>
+</tr>
+<tr>
+<td>P5-006</td>
+<td>Compare with traditional pipeline</td>
+<td>Todo</td>
+<td>High</td>
+<td>P5-003</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="milestone-10-release">Milestone 1.0: Release<a class="headerlink" href="#milestone-10-release" title="Permanent link">&para;</a></h3>
+<h4 id="tasks_9">Tasks<a class="headerlink" href="#tasks_9" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Task</th>
+<th>Status</th>
+<th>Priority</th>
+<th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P5-007</td>
+<td>Write API documentation</td>
+<td>Todo</td>
+<td>High</td>
+<td>P5-006</td>
+</tr>
+<tr>
+<td>P5-008</td>
+<td>Create getting started guide</td>
+<td>Todo</td>
+<td>High</td>
+<td>P5-007</td>
+</tr>
+<tr>
+<td>P5-009</td>
+<td>Create mesh shader tutorial</td>
+<td>Todo</td>
+<td>High</td>
+<td>P5-007</td>
+</tr>
+<tr>
+<td>P5-010</td>
+<td>Build example: rotating cube</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P5-009</td>
+</tr>
+<tr>
+<td>P5-011</td>
+<td>Build example: mesh LOD</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P5-009</td>
+</tr>
+<tr>
+<td>P5-012</td>
+<td>Build example: culling demo</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P5-009</td>
+</tr>
+<tr>
+<td>P5-013</td>
+<td>Write unit tests</td>
+<td>Todo</td>
+<td>Medium</td>
+<td>P5-006</td>
+</tr>
+<tr>
+<td>P5-014</td>
+<td>Test on Windows</td>
+<td>Todo</td>
+<td>High</td>
+<td>P5-013</td>
+</tr>
+<tr>
+<td>P5-015</td>
+<td>Test on macOS</td>
+<td>Todo</td>
+<td>High</td>
+<td>P5-013</td>
+</tr>
+<tr>
+<td>P5-016</td>
+<td>Test on Linux</td>
+<td>Todo</td>
+<td>High</td>
+<td>P5-013</td>
+</tr>
+<tr>
+<td>P5-017</td>
+<td>Create release tag</td>
+<td>Todo</td>
+<td>High</td>
+<td>P5-016</td>
+</tr>
+<tr>
+<td>P5-018</td>
+<td>Write release notes</td>
+<td>Todo</td>
+<td>High</td>
+<td>P5-017</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="task-tracking">Task Tracking<a class="headerlink" href="#task-tracking" title="Permanent link">&para;</a></h2>
+<h3 id="task-status-legend">Task Status Legend<a class="headerlink" href="#task-status-legend" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Color</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Todo</td>
+<td>Gray</td>
+<td>Not started</td>
+</tr>
+<tr>
+<td>In Progress</td>
+<td>Blue</td>
+<td>Currently working</td>
+</tr>
+<tr>
+<td>In Review</td>
+<td>Orange</td>
+<td>Awaiting review</td>
+</tr>
+<tr>
+<td>Done</td>
+<td>Green</td>
+<td>Completed</td>
+</tr>
+<tr>
+<td>Blocked</td>
+<td>Red</td>
+<td>Waiting on dependency</td>
+</tr>
+</tbody>
+</table>
+<h3 id="task-summary-by-phase">Task Summary by Phase<a class="headerlink" href="#task-summary-by-phase" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Total Tasks</th>
+<th>Done</th>
+<th>In Progress</th>
+<th>Todo</th>
+<th>Blocked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase 1</td>
+<td>18</td>
+<td>8</td>
+<td>0</td>
+<td>10</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Phase 2</td>
+<td>32</td>
+<td>0</td>
+<td>0</td>
+<td>32</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Phase 3</td>
+<td>23</td>
+<td>0</td>
+<td>0</td>
+<td>23</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Phase 4</td>
+<td>20</td>
+<td>0</td>
+<td>0</td>
+<td>20</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Phase 5</td>
+<td>18</td>
+<td>0</td>
+<td>0</td>
+<td>18</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>111</strong></td>
+<td><strong>8</strong></td>
+<td><strong>0</strong></td>
+<td><strong>103</strong></td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="dependencies">Dependencies<a class="headerlink" href="#dependencies" title="Permanent link">&para;</a></h2>
+<h3 id="external-dependencies">External Dependencies<a class="headerlink" href="#external-dependencies" title="Permanent link">&para;</a></h3>
+<p><strong>Required:</strong>
+- SDL3 3.4.0+
+- Vulkan 1.3+
+- SPIR-V Tools</p>
+<p><strong>Build Tools:</strong>
+- CMake 3.20+
+- C++23 Compiler</p>
+<p><strong>Optional:</strong>
+- GLM Math Library
+- shaderc Compiler
+- Vulkan Memory Allocator (VMA)</p>
+<h3 id="dependency-versions">Dependency Versions<a class="headerlink" href="#dependency-versions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Dependency</th>
+<th>Minimum Version</th>
+<th>Recommended</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SDL3</td>
+<td>3.4.0</td>
+<td>3.4.0+</td>
+<td>Added</td>
+</tr>
+<tr>
+<td>Vulkan SDK</td>
+<td>1.3.0</td>
+<td>1.3.250+</td>
+<td>Required</td>
+</tr>
+<tr>
+<td>CMake</td>
+<td>3.20</td>
+<td>3.25+</td>
+<td>Available</td>
+</tr>
+<tr>
+<td>GCC</td>
+<td>13.0</td>
+<td>14.0+</td>
+<td>For C++23</td>
+</tr>
+<tr>
+<td>Clang</td>
+<td>16.0</td>
+<td>17.0+</td>
+<td>For C++23</td>
+</tr>
+<tr>
+<td>MSVC</td>
+<td>19.36</td>
+<td>19.38+</td>
+<td>For C++23</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hardware-dependencies">Hardware Dependencies<a class="headerlink" href="#hardware-dependencies" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Minimum GPU</th>
+<th>Architecture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA</td>
+<td>RTX 20xx, 30xx, 40xx</td>
+<td>Turing+</td>
+</tr>
+<tr>
+<td>AMD</td>
+<td>RX 6xxx, 7xxx</td>
+<td>RDNA 2+</td>
+</tr>
+<tr>
+<td>Intel</td>
+<td>Arc</td>
+<td>Alchemist+</td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>M1/M2/M3</td>
+<td>Via MoltenVK</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Extension Required</p>
+<p>All GPUs must support <code>VK_EXT_mesh_shader</code> extension.</p>
+</div>
+<hr />
+<h2 id="appendix-quick-reference">Appendix: Quick Reference<a class="headerlink" href="#appendix-quick-reference" title="Permanent link">&para;</a></h2>
+<h3 id="key-files-to-create">Key Files to Create<a class="headerlink" href="#key-files-to-create" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>src/
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>├── main.cpp              [Exists - needs update]
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── main.hpp              [Exists - empty]
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>├── application.cpp       [Exists - empty]
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>├── application.hpp       [Exists - empty]
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>├── window.cpp            [Exists - empty]
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── window.hpp            [Exists - empty]
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>├── renderer.cpp          [Exists - empty]
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>├── renderer.hpp          [Exists - empty]
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>├── vulkan/
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│   ├── context.hpp       [Create]
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│   ├── context.cpp       [Create]
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│   ├── swapchain.hpp     [Create]
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│   ├── swapchain.cpp     [Create]
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│   ├── pipeline.hpp      [Create]
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│   └── pipeline.cpp      [Create]
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>├── mesh/
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>│   ├── mesh.hpp          [Create]
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>│   ├── mesh.cpp          [Create]
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>│   ├── meshlet.hpp       [Create]
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>│   └── vertex.hpp        [Create]
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>├── shaders/
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>│   ├── basic.vert        [Create]
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>│   ├── basic.frag        [Create]
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>│   ├── mesh.task         [Create]
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>│   ├── mesh.mesh         [Create]
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>│   └── mesh.frag         [Create]
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>└── util/
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>    ├── logger.hpp        [Create]
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    └── error.hpp         [Create]
+</span></code></pre></div>
+<hr />
+<p><em>Document generated for MeshShaderBS project planning.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Seamus Mullan
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/seamusmullan/MeshShaderBS" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

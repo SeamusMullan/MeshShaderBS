@@ -1,0 +1,2810 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Modern C++23 Mesh Shader Boilerplate using SDL3 and Vulkan">
+      
+      
+        <meta name="author" content="Seamus Mullan">
+      
+      
+      
+        <link rel="prev" href="../ARCHITECTURE/">
+      
+      
+        <link rel="next" href="../../TECHNICAL_SPEC/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Component Design - MeshShaderBS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#meshshaderbs-component-design-documentation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="MeshShaderBS" class="md-header__button md-logo" aria-label="MeshShaderBS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            MeshShaderBS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Component Design
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/seamusmullan/MeshShaderBS" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    seamusmullan/MeshShaderBS
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="MeshShaderBS" class="md-nav__button md-logo" aria-label="MeshShaderBS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    MeshShaderBS
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/seamusmullan/MeshShaderBS" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    seamusmullan/MeshShaderBS
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planning
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Planning
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../PLANNING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ToDo/ROADMAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Component Design
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Component Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#application-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application Component
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Application Component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class: Application
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#application-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application States
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#window-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Window Component
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Window Component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class: Window
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windowconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WindowConfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#event-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Event Handling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#renderer-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Renderer Component
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Renderer Component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-renderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class: Renderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vulkancontext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VulkanContext
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#framedata-per-frame-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FrameData (Per-Frame Resources)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#initialization-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initialization Order
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline Component
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pipeline Component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-pipelinemanager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class: PipelineManager
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#meshpipelineconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MeshPipelineConfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shader-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shader Stages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mesh-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mesh Component
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mesh Component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class: Mesh
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vertex-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vertex Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#meshlet-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meshlet Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#meshlet-generation-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meshlet Generation Algorithm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gpu-buffer-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPU Buffer Layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shader-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shader Component
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Shader Component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-shadermanager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class: ShaderManager
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shadermodule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ShaderModule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shader-loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shader Loading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mesh-shader-extensions-required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mesh Shader Extensions Required
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#utility-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utility Components
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Utility Components">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#logger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logger
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error Handling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-structures-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration Structures Summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration Structures Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#applicationconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ApplicationConfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rendererconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RendererConfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Technical Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../TECHNICAL_SPEC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#application-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application Component
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Application Component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class: Application
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#application-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application States
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#window-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Window Component
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Window Component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class: Window
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windowconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WindowConfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#event-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Event Handling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#renderer-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Renderer Component
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Renderer Component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-renderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class: Renderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vulkancontext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VulkanContext
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#framedata-per-frame-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FrameData (Per-Frame Resources)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#initialization-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initialization Order
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline Component
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pipeline Component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-pipelinemanager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class: PipelineManager
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#meshpipelineconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MeshPipelineConfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shader-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shader Stages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mesh-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mesh Component
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mesh Component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class: Mesh
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vertex-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vertex Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#meshlet-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meshlet Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#meshlet-generation-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meshlet Generation Algorithm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gpu-buffer-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPU Buffer Layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shader-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shader Component
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Shader Component">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#overview_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#class-shadermanager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class: ShaderManager
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shadermodule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ShaderModule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shader-loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shader Loading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mesh-shader-extensions-required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mesh Shader Extensions Required
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#utility-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Utility Components
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Utility Components">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#logger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logger
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error Handling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-structures-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration Structures Summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration Structures Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#applicationconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ApplicationConfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rendererconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RendererConfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="meshshaderbs-component-design-documentation">MeshShaderBS - Component Design Documentation<a class="headerlink" href="#meshshaderbs-component-design-documentation" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Version:</strong> 0.1.0
+<strong>Last Updated:</strong> 2026-01-09</p>
+</blockquote>
+<p>This document provides detailed design specifications for each component in the MeshShaderBS system.</p>
+<hr />
+<h2 id="application-component">Application Component<a class="headerlink" href="#application-component" title="Permanent link">&para;</a></h2>
+<h3 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h3>
+<p>The Application component serves as the central orchestrator for the entire system, managing the lifecycle of all subsystems and coordinating the main application loop.</p>
+<h3 id="class-application">Class: Application<a class="headerlink" href="#class-application" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>window</code></td>
+<td><code>Window</code></td>
+<td>Window management instance</td>
+</tr>
+<tr>
+<td><code>renderer</code></td>
+<td><code>Renderer</code></td>
+<td>Vulkan renderer instance</td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td><code>InputHandler</code></td>
+<td>Input processing</td>
+</tr>
+<tr>
+<td><code>resources</code></td>
+<td><code>ResourceManager</code></td>
+<td>Asset management</td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td><code>bool</code></td>
+<td>Main loop control flag</td>
+</tr>
+<tr>
+<td><code>deltaTime</code></td>
+<td><code>float</code></td>
+<td>Frame delta time</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Methods:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getInstance()</code></td>
+<td><code>Application&amp;</code></td>
+<td>Get singleton instance</td>
+</tr>
+<tr>
+<td><code>run()</code></td>
+<td><code>int</code></td>
+<td>Start application, returns exit code</td>
+</tr>
+<tr>
+<td><code>quit()</code></td>
+<td><code>void</code></td>
+<td>Request application shutdown</td>
+</tr>
+<tr>
+<td><code>getDeltaTime()</code></td>
+<td><code>float</code></td>
+<td>Get last frame's delta time</td>
+</tr>
+</tbody>
+</table>
+<h3 id="lifecycle">Lifecycle<a class="headerlink" href="#lifecycle" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>sequenceDiagram
+    participant Main as main()
+    participant App as Application
+    participant Win as Window
+    participant Ren as Renderer
+
+    Main-&gt;&gt;App: getInstance()
+    Main-&gt;&gt;App: run()
+    App-&gt;&gt;Win: Create window
+    App-&gt;&gt;Ren: Create renderer
+    loop Main Loop
+        App-&gt;&gt;App: processEvents()
+        App-&gt;&gt;App: update(deltaTime)
+        App-&gt;&gt;Ren: render()
+    end
+    App-&gt;&gt;Ren: Destroy
+    App-&gt;&gt;Win: Destroy
+    App--&gt;&gt;Main: exit code</code></pre>
+<h3 id="application-states">Application States<a class="headerlink" href="#application-states" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Entry Condition</th>
+<th>Exit Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Uninitialized</strong></td>
+<td>Constructor</td>
+<td><code>run()</code> called</td>
+</tr>
+<tr>
+<td><strong>Initializing</strong></td>
+<td><code>run()</code> starts</td>
+<td>All subsystems ready</td>
+</tr>
+<tr>
+<td><strong>Running</strong></td>
+<td>Init complete</td>
+<td>Window close or error</td>
+</tr>
+<tr>
+<td><strong>Paused</strong></td>
+<td>Window loses focus</td>
+<td>Window gains focus</td>
+</tr>
+<tr>
+<td><strong>ShuttingDown</strong></td>
+<td>Quit requested</td>
+<td>Cleanup complete</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="window-component">Window Component<a class="headerlink" href="#window-component" title="Permanent link">&para;</a></h2>
+<h3 id="overview_1">Overview<a class="headerlink" href="#overview_1" title="Permanent link">&para;</a></h3>
+<p>Encapsulates SDL3 window management with a clean interface for window operations and Vulkan surface creation.</p>
+<h3 id="class-window">Class: Window<a class="headerlink" href="#class-window" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>handle</code></td>
+<td><code>SDL_Window*</code></td>
+<td>SDL window handle</td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td><code>WindowConfig</code></td>
+<td>Window configuration</td>
+</tr>
+<tr>
+<td><code>shouldClose</code></td>
+<td><code>bool</code></td>
+<td>Close request flag</td>
+</tr>
+<tr>
+<td><code>minimized</code></td>
+<td><code>bool</code></td>
+<td>Minimized state</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Methods:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pollEvents()</code></td>
+<td><code>bool</code></td>
+<td>Process SDL events</td>
+</tr>
+<tr>
+<td><code>getSize()</code></td>
+<td><code>pair&lt;uint32,uint32&gt;</code></td>
+<td>Get window dimensions</td>
+</tr>
+<tr>
+<td><code>createVulkanSurface(instance)</code></td>
+<td><code>VkSurfaceKHR</code></td>
+<td>Create Vulkan surface</td>
+</tr>
+<tr>
+<td><code>getRequiredExtensions()</code></td>
+<td><code>vector&lt;string&gt;</code></td>
+<td>Get required Vulkan extensions</td>
+</tr>
+</tbody>
+</table>
+<h3 id="windowconfig">WindowConfig<a class="headerlink" href="#windowconfig" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td><code>string</code></td>
+<td>"MeshShaderBS"</td>
+<td>Window title</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>uint32_t</code></td>
+<td>1280</td>
+<td>Window width</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>uint32_t</code></td>
+<td>720</td>
+<td>Window height</td>
+</tr>
+<tr>
+<td><code>fullscreen</code></td>
+<td><code>bool</code></td>
+<td>false</td>
+<td>Fullscreen mode</td>
+</tr>
+<tr>
+<td><code>resizable</code></td>
+<td><code>bool</code></td>
+<td>true</td>
+<td>Allow resizing</td>
+</tr>
+<tr>
+<td><code>highDPI</code></td>
+<td><code>bool</code></td>
+<td>true</td>
+<td>High DPI support</td>
+</tr>
+</tbody>
+</table>
+<h3 id="event-handling">Event Handling<a class="headerlink" href="#event-handling" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>SDL Event</th>
+<th>Window Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SDL_QUIT</code></td>
+<td>Set <code>shouldClose = true</code></td>
+</tr>
+<tr>
+<td><code>SDL_WINDOWEVENT_RESIZED</code></td>
+<td>Update size, notify renderer</td>
+</tr>
+<tr>
+<td><code>SDL_WINDOWEVENT_MINIMIZED</code></td>
+<td>Set <code>minimized = true</code></td>
+</tr>
+<tr>
+<td><code>SDL_WINDOWEVENT_RESTORED</code></td>
+<td>Set <code>minimized = false</code></td>
+</tr>
+<tr>
+<td><code>SDL_WINDOWEVENT_FOCUS_GAINED</code></td>
+<td>Resume rendering</td>
+</tr>
+<tr>
+<td><code>SDL_WINDOWEVENT_FOCUS_LOST</code></td>
+<td>Pause rendering</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="renderer-component">Renderer Component<a class="headerlink" href="#renderer-component" title="Permanent link">&para;</a></h2>
+<h3 id="overview_2">Overview<a class="headerlink" href="#overview_2" title="Permanent link">&para;</a></h3>
+<p>Manages all Vulkan rendering operations including device initialization, swapchain management, and mesh shader pipeline execution.</p>
+<h3 id="class-renderer">Class: Renderer<a class="headerlink" href="#class-renderer" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>context</code></td>
+<td><code>VulkanContext</code></td>
+<td>Vulkan instance/device</td>
+</tr>
+<tr>
+<td><code>swapchain</code></td>
+<td><code>Swapchain</code></td>
+<td>Swapchain management</td>
+</tr>
+<tr>
+<td><code>pipelines</code></td>
+<td><code>PipelineManager</code></td>
+<td>Graphics pipelines</td>
+</tr>
+<tr>
+<td><code>frames</code></td>
+<td><code>FrameData[MAX_FRAMES]</code></td>
+<td>Per-frame resources</td>
+</tr>
+<tr>
+<td><code>currentFrame</code></td>
+<td><code>uint32_t</code></td>
+<td>Current frame index</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Methods:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>beginFrame()</code></td>
+<td><code>bool</code></td>
+<td>Start frame, acquire image</td>
+</tr>
+<tr>
+<td><code>endFrame()</code></td>
+<td><code>void</code></td>
+<td>End frame, submit and present</td>
+</tr>
+<tr>
+<td><code>drawMesh(mesh, transform)</code></td>
+<td><code>void</code></td>
+<td>Record mesh draw commands</td>
+</tr>
+<tr>
+<td><code>onResize(w, h)</code></td>
+<td><code>void</code></td>
+<td>Handle window resize</td>
+</tr>
+</tbody>
+</table>
+<h3 id="vulkancontext">VulkanContext<a class="headerlink" href="#vulkancontext" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>instance</code></td>
+<td><code>VkInstance</code></td>
+<td>Vulkan instance</td>
+</tr>
+<tr>
+<td><code>physicalDevice</code></td>
+<td><code>VkPhysicalDevice</code></td>
+<td>GPU selection</td>
+</tr>
+<tr>
+<td><code>device</code></td>
+<td><code>VkDevice</code></td>
+<td>Logical device</td>
+</tr>
+<tr>
+<td><code>graphicsQueue</code></td>
+<td><code>VkQueue</code></td>
+<td>Graphics command queue</td>
+</tr>
+<tr>
+<td><code>surface</code></td>
+<td><code>VkSurfaceKHR</code></td>
+<td>Window surface</td>
+</tr>
+</tbody>
+</table>
+<h3 id="framedata-per-frame-resources">FrameData (Per-Frame Resources)<a class="headerlink" href="#framedata-per-frame-resources" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>commandPool</code></td>
+<td><code>VkCommandPool</code></td>
+<td>Command allocation</td>
+</tr>
+<tr>
+<td><code>commandBuffer</code></td>
+<td><code>VkCommandBuffer</code></td>
+<td>Draw commands</td>
+</tr>
+<tr>
+<td><code>imageAvailable</code></td>
+<td><code>VkSemaphore</code></td>
+<td>Image ready signal</td>
+</tr>
+<tr>
+<td><code>renderFinished</code></td>
+<td><code>VkSemaphore</code></td>
+<td>Render complete signal</td>
+</tr>
+<tr>
+<td><code>inFlight</code></td>
+<td><code>VkFence</code></td>
+<td>Frame completion fence</td>
+</tr>
+</tbody>
+</table>
+<h3 id="initialization-order">Initialization Order<a class="headerlink" href="#initialization-order" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Create VkInstance</td>
+<td>None</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Setup debug messenger</td>
+<td>Instance (debug only)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Create surface</td>
+<td>Instance, Window</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Select physical device</td>
+<td>Instance, Surface</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Create logical device</td>
+<td>Physical device</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Get queue handles</td>
+<td>Device</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Create swapchain</td>
+<td>Device, Surface</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Create render pass</td>
+<td>Device, Swapchain format</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Create framebuffers</td>
+<td>Render pass, Swapchain</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Create pipelines</td>
+<td>Render pass, Device</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Create command pools</td>
+<td>Device, Queue family</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Create sync objects</td>
+<td>Device</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Mesh Shader Requirement</p>
+<p>Physical device selection <strong>must</strong> verify <code>VK_EXT_mesh_shader</code> support. The application cannot run without mesh shader capability.</p>
+</div>
+<hr />
+<h2 id="pipeline-component">Pipeline Component<a class="headerlink" href="#pipeline-component" title="Permanent link">&para;</a></h2>
+<h3 id="overview_3">Overview<a class="headerlink" href="#overview_3" title="Permanent link">&para;</a></h3>
+<p>Manages Vulkan graphics pipelines, specifically the mesh shader pipeline configuration.</p>
+<h3 id="class-pipelinemanager">Class: PipelineManager<a class="headerlink" href="#class-pipelinemanager" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>createMeshPipeline(config)</code></td>
+<td><code>Pipeline&amp;</code></td>
+<td>Create mesh shader pipeline</td>
+</tr>
+<tr>
+<td><code>getPipeline(name)</code></td>
+<td><code>Pipeline&amp;</code></td>
+<td>Retrieve pipeline by name</td>
+</tr>
+<tr>
+<td><code>reloadShaders()</code></td>
+<td><code>void</code></td>
+<td>Hot-reload all shaders</td>
+</tr>
+</tbody>
+</table>
+<h3 id="meshpipelineconfig">MeshPipelineConfig<a class="headerlink" href="#meshpipelineconfig" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>taskShader</code></td>
+<td><code>ShaderModule</code></td>
+<td>Task shader (culling)</td>
+</tr>
+<tr>
+<td><code>meshShader</code></td>
+<td><code>ShaderModule</code></td>
+<td>Mesh shader (geometry)</td>
+</tr>
+<tr>
+<td><code>fragmentShader</code></td>
+<td><code>ShaderModule</code></td>
+<td>Fragment shader (shading)</td>
+</tr>
+<tr>
+<td><code>renderPass</code></td>
+<td><code>VkRenderPass</code></td>
+<td>Target render pass</td>
+</tr>
+<tr>
+<td><code>viewportExtent</code></td>
+<td><code>VkExtent2D</code></td>
+<td>Viewport dimensions</td>
+</tr>
+<tr>
+<td><code>depthTest</code></td>
+<td><code>bool</code></td>
+<td>Enable depth testing</td>
+</tr>
+<tr>
+<td><code>cullMode</code></td>
+<td><code>VkCullModeFlags</code></td>
+<td>Backface culling mode</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shader-stages">Shader Stages<a class="headerlink" href="#shader-stages" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Task</strong></td>
+<td><code>task.glsl</code></td>
+<td>Meshlet culling and amplification</td>
+</tr>
+<tr>
+<td><strong>Mesh</strong></td>
+<td><code>mesh.glsl</code></td>
+<td>Vertex/primitive generation</td>
+</tr>
+<tr>
+<td><strong>Fragment</strong></td>
+<td><code>fragment.glsl</code></td>
+<td>Pixel shading</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Task Shader Responsibilities:</strong></p>
+<ul>
+<li>Load meshlet bounding data</li>
+<li>Perform frustum culling</li>
+<li>Perform backface cone culling</li>
+<li>Emit visible meshlets via <code>EmitMeshTasksEXT()</code></li>
+</ul>
+<p><strong>Mesh Shader Responsibilities:</strong></p>
+<ul>
+<li>Receive meshlet ID from task shader</li>
+<li>Load vertex data for meshlet</li>
+<li>Transform vertices</li>
+<li>Output vertices via <code>gl_MeshVerticesEXT[]</code></li>
+<li>Output primitives via <code>gl_PrimitiveTriangleIndicesEXT[]</code></li>
+</ul>
+<hr />
+<h2 id="mesh-component">Mesh Component<a class="headerlink" href="#mesh-component" title="Permanent link">&para;</a></h2>
+<h3 id="overview_4">Overview<a class="headerlink" href="#overview_4" title="Permanent link">&para;</a></h3>
+<p>Handles mesh data storage, meshlet generation, and GPU buffer management.</p>
+<h3 id="class-mesh">Class: Mesh<a class="headerlink" href="#class-mesh" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vertices</code></td>
+<td><code>vector&lt;Vertex&gt;</code></td>
+<td>Mesh vertices</td>
+</tr>
+<tr>
+<td><code>indices</code></td>
+<td><code>vector&lt;uint32&gt;</code></td>
+<td>Triangle indices</td>
+</tr>
+<tr>
+<td><code>meshlets</code></td>
+<td><code>vector&lt;Meshlet&gt;</code></td>
+<td>Meshlet descriptors</td>
+</tr>
+<tr>
+<td><code>meshletVertices</code></td>
+<td><code>vector&lt;uint32&gt;</code></td>
+<td>Per-meshlet vertex indices</td>
+</tr>
+<tr>
+<td><code>meshletTriangles</code></td>
+<td><code>vector&lt;uint8&gt;</code></td>
+<td>Per-meshlet local indices</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Methods:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loadFromFile(path)</code></td>
+<td><code>bool</code></td>
+<td>Load mesh from OBJ/etc</td>
+</tr>
+<tr>
+<td><code>generateMeshlets()</code></td>
+<td><code>void</code></td>
+<td>Build meshlet structure</td>
+</tr>
+<tr>
+<td><code>uploadToGPU(device)</code></td>
+<td><code>void</code></td>
+<td>Transfer to GPU memory</td>
+</tr>
+<tr>
+<td><code>getMeshletCount()</code></td>
+<td><code>uint32</code></td>
+<td>Number of meshlets</td>
+</tr>
+</tbody>
+</table>
+<h3 id="vertex-structure">Vertex Structure<a class="headerlink" href="#vertex-structure" title="Permanent link">&para;</a></h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Vertex</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">vec3</span><span class="w"> </span><span class="n">position</span><span class="p">;</span><span class="w">   </span><span class="c1">// 12 bytes</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">vec3</span><span class="w"> </span><span class="n">normal</span><span class="p">;</span><span class="w">     </span><span class="c1">// 12 bytes</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">vec2</span><span class="w"> </span><span class="n">texCoord</span><span class="p">;</span><span class="w">   </span><span class="c1">// 8 bytes</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">vec4</span><span class="w"> </span><span class="n">tangent</span><span class="p">;</span><span class="w">    </span><span class="c1">// 16 bytes (optional)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">};</span>
+</span></code></pre></div>
+<h3 id="meshlet-structure">Meshlet Structure<a class="headerlink" href="#meshlet-structure" title="Permanent link">&para;</a></h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Meshlet</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">vertexOffset</span><span class="p">;</span><span class="w">     </span><span class="c1">// Start in meshletVertices</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">triangleOffset</span><span class="p">;</span><span class="w">   </span><span class="c1">// Start in meshletTriangles</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">vertexCount</span><span class="p">;</span><span class="w">      </span><span class="c1">// Vertices used (max 64)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">triangleCount</span><span class="p">;</span><span class="w">    </span><span class="c1">// Triangles (max 126)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="n">vec3</span><span class="w"> </span><span class="n">center</span><span class="p">;</span><span class="w">               </span><span class="c1">// Bounding sphere center</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">radius</span><span class="p">;</span><span class="w">              </span><span class="c1">// Bounding sphere radius</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="n">vec3</span><span class="w"> </span><span class="n">coneAxis</span><span class="p">;</span><span class="w">             </span><span class="c1">// Normal cone axis</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">coneCutoff</span><span class="p">;</span><span class="w">          </span><span class="c1">// Normal cone cutoff</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">};</span>
+</span></code></pre></div>
+<h3 id="meshlet-generation-algorithm">Meshlet Generation Algorithm<a class="headerlink" href="#meshlet-generation-algorithm" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Initialize empty meshlet</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Get next unprocessed triangle</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Check if triangle vertices fit in meshlet (max 64 unique)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>If fits: add triangle, goto 2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>If full: finalize meshlet, calculate bounds, start new meshlet</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Repeat until all triangles processed</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Meshlet Bounds</p>
+<p>Each meshlet stores a <strong>bounding sphere</strong> and <strong>normal cone</strong> for GPU culling. The task shader uses these to skip invisible meshlets early.</p>
+</div>
+<h3 id="gpu-buffer-layout">GPU Buffer Layout<a class="headerlink" href="#gpu-buffer-layout" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Buffer</th>
+<th>Contents</th>
+<th>Memory Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vertex Buffer</td>
+<td>All mesh vertices</td>
+<td>DEVICE_LOCAL</td>
+</tr>
+<tr>
+<td>Meshlet Buffer</td>
+<td>Meshlet descriptors</td>
+<td>DEVICE_LOCAL</td>
+</tr>
+<tr>
+<td>Meshlet Vertex Buffer</td>
+<td>Per-meshlet vertex indices</td>
+<td>DEVICE_LOCAL</td>
+</tr>
+<tr>
+<td>Meshlet Triangle Buffer</td>
+<td>Per-meshlet triangle indices</td>
+<td>DEVICE_LOCAL</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="shader-component">Shader Component<a class="headerlink" href="#shader-component" title="Permanent link">&para;</a></h2>
+<h3 id="overview_5">Overview<a class="headerlink" href="#overview_5" title="Permanent link">&para;</a></h3>
+<p>Manages shader compilation, loading, and optional hot-reloading.</p>
+<h3 id="class-shadermanager">Class: ShaderManager<a class="headerlink" href="#class-shadermanager" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loadShader(name, stage)</code></td>
+<td><code>ShaderModule&amp;</code></td>
+<td>Load and compile shader</td>
+</tr>
+<tr>
+<td><code>reloadAll()</code></td>
+<td><code>void</code></td>
+<td>Recompile all shaders</td>
+</tr>
+<tr>
+<td><code>enableHotReload(enable)</code></td>
+<td><code>void</code></td>
+<td>Toggle hot-reload</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shadermodule">ShaderModule<a class="headerlink" href="#shadermodule" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>handle</code></td>
+<td><code>VkShaderModule</code></td>
+<td>Vulkan shader module</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>VkShaderStageFlagBits</code></td>
+<td>Shader stage type</td>
+</tr>
+<tr>
+<td><code>sourcePath</code></td>
+<td><code>string</code></td>
+<td>Source file path</td>
+</tr>
+<tr>
+<td><code>entryPoint</code></td>
+<td><code>string</code></td>
+<td>Entry function name</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shader-loading">Shader Loading<a class="headerlink" href="#shader-loading" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>File Extension</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.spv</code></td>
+<td>Load pre-compiled SPIR-V directly</td>
+</tr>
+<tr>
+<td><code>.glsl</code>, <code>.vert</code>, <code>.frag</code>, <code>.mesh</code>, <code>.task</code></td>
+<td>Compile with shaderc, then load</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mesh-shader-extensions-required">Mesh Shader Extensions Required<a class="headerlink" href="#mesh-shader-extensions-required" title="Permanent link">&para;</a></h3>
+<div class="language-glsl highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">#extension GL_EXT_mesh_shader : require</span>
+</span></code></pre></div>
+<p><strong>Task Shader Template:</strong>
+<div class="language-glsl highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cp">#version 460</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="cp">#extension GL_EXT_mesh_shader : require</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">layout</span><span class="p">(</span><span class="n">local_size_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="p">;</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">taskPayloadSharedEXT</span><span class="w"> </span><span class="n">MeshPayload</span><span class="w"> </span><span class="n">payload</span><span class="p">;</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="c1">// Culling logic here</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="n">EmitMeshTasksEXT</span><span class="p">(</span><span class="n">visibleCount</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="p">}</span>
+</span></code></pre></div></p>
+<p><strong>Mesh Shader Template:</strong>
+<div class="language-glsl highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="cp">#version 460</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="cp">#extension GL_EXT_mesh_shader : require</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">layout</span><span class="p">(</span><span class="n">local_size_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="p">;</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">layout</span><span class="p">(</span><span class="n">triangles</span><span class="p">,</span><span class="w"> </span><span class="n">max_vertices</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span><span class="w"> </span><span class="n">max_primitives</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">126</span><span class="p">)</span><span class="w"> </span><span class="k">out</span><span class="p">;</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">taskPayloadSharedEXT</span><span class="w"> </span><span class="n">MeshPayload</span><span class="w"> </span><span class="n">payload</span><span class="p">;</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="n">SetMeshOutputsEXT</span><span class="p">(</span><span class="n">vertexCount</span><span class="p">,</span><span class="w"> </span><span class="n">triangleCount</span><span class="p">);</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="c1">// Vertex and primitive output here</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="p">}</span>
+</span></code></pre></div></p>
+<hr />
+<h2 id="utility-components">Utility Components<a class="headerlink" href="#utility-components" title="Permanent link">&para;</a></h2>
+<h3 id="logger">Logger<a class="headerlink" href="#logger" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Trace</code></td>
+<td>Detailed debugging</td>
+</tr>
+<tr>
+<td><code>Debug</code></td>
+<td>Development info</td>
+</tr>
+<tr>
+<td><code>Info</code></td>
+<td>General information</td>
+</tr>
+<tr>
+<td><code>Warning</code></td>
+<td>Potential issues</td>
+</tr>
+<tr>
+<td><code>Error</code></td>
+<td>Recoverable errors</td>
+</tr>
+<tr>
+<td><code>Fatal</code></td>
+<td>Unrecoverable errors</td>
+</tr>
+</tbody>
+</table>
+<h3 id="error-handling">Error Handling<a class="headerlink" href="#error-handling" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>checkVk(result, msg)</code></td>
+<td>Throw on Vulkan error</td>
+</tr>
+<tr>
+<td><code>checkSDL(success, msg)</code></td>
+<td>Throw on SDL error</td>
+</tr>
+<tr>
+<td><code>assert(condition, msg)</code></td>
+<td>Debug assertion</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="configuration-structures-summary">Configuration Structures Summary<a class="headerlink" href="#configuration-structures-summary" title="Permanent link">&para;</a></h2>
+<h3 id="applicationconfig">ApplicationConfig<a class="headerlink" href="#applicationconfig" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>windowTitle</code></td>
+<td><code>string</code></td>
+<td>"MeshShaderBS"</td>
+</tr>
+<tr>
+<td><code>windowWidth</code></td>
+<td><code>int</code></td>
+<td>1280</td>
+</tr>
+<tr>
+<td><code>windowHeight</code></td>
+<td><code>int</code></td>
+<td>720</td>
+</tr>
+<tr>
+<td><code>fullscreen</code></td>
+<td><code>bool</code></td>
+<td>false</td>
+</tr>
+<tr>
+<td><code>vsync</code></td>
+<td><code>bool</code></td>
+<td>true</td>
+</tr>
+<tr>
+<td><code>validation</code></td>
+<td><code>bool</code></td>
+<td>true (debug)</td>
+</tr>
+<tr>
+<td><code>logLevel</code></td>
+<td><code>LogLevel</code></td>
+<td>Info</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rendererconfig">RendererConfig<a class="headerlink" href="#rendererconfig" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>validation</code></td>
+<td><code>bool</code></td>
+<td>true (debug)</td>
+</tr>
+<tr>
+<td><code>vsync</code></td>
+<td><code>bool</code></td>
+<td>true</td>
+</tr>
+<tr>
+<td><code>framesInFlight</code></td>
+<td><code>uint32_t</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>preferredPresentMode</code></td>
+<td><code>VkPresentModeKHR</code></td>
+<td>FIFO</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>Document generated for MeshShaderBS project planning.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Seamus Mullan
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/seamusmullan/MeshShaderBS" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.expand", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
